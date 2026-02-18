@@ -9,18 +9,11 @@ cd poc_ocr
 pip install -r requirements.txt
 ```
 
-**Optional** (for scanned PDFs): Install Tesseract  
-- macOS: `brew install tesseract`  
-- Ubuntu: `sudo apt install tesseract-ocr`  
-- Windows: Download from [GitHub](https://github.com/UB-Mannheim/tesseract/wiki)
-
 ## Usage
 
 **CLI:**
 ```bash
-python ocr.py path/to/document.pdf          # auto (PyMuPDF, fallback to Tesseract)
-python ocr.py path/to/document.pdf pymupdf  # PyMuPDF only
-python ocr.py path/to/document.pdf tesseract # Tesseract OCR only
+python ocr.py path/to/document.pdf   #pdf or image  ----->   # auto (PyMuPDF, fallback to Tesseract)
 ```
 
 **Python:**
@@ -37,8 +30,6 @@ print(result["mode_used"])  # "pymupdf" or "tesseract"
 | Mode      | Use case                    |
 |-----------|-----------------------------|
 | `auto`    | Digital PDFs → PyMuPDF; scanned → Tesseract |
-| `pymupdf` | Digital / text-layer PDFs only |
-| `tesseract` | Scanned / image-based PDFs |
 
 ## Output
 
